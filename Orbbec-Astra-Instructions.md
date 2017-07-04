@@ -24,3 +24,8 @@ Plugins/
 To compile this project, you need to make sure that the compiler and linker can find the OpenNI2 headers und library, respectively. The project file is configured to determine the location of these files from environment variables.
 * Set up an environment variable `OPENNI2_INCLUDE32` that points to the `Include` directory which contains the OpenNI2 headers.
 * Set up an environment variable `OPENNI2_LIB32` that points to the `Lib` directory which contains the static 32-bit OpenNI2 library.
+
+In addition, you need XnLib which comes with OpenNI2.
+* Clone the [OpenNI2 repository](https://github.com/occipital/openni2).
+* Open `OpenNI.sln` and compile the XnLib project. This should output a static library.
+* Open the properties of the `OrbbecOpenNI` project. In the C/C++ tab, adjust the `Additional Include Directories` setting to include the path to the XnLib's header files. In the Linker tab, append the path to your compiled static library in the `Additional Library Directories` and put the name of the static library in the `Additional Dependencies` setting.
